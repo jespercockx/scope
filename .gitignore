@@ -13,3 +13,4 @@ stack.yaml.lock
 lib
 dist-newstyle
 src/**/*.hs
+test/**/*.hs
