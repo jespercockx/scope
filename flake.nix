@@ -4,7 +4,7 @@
   inputs.nixpkgs.url = github:NixOS/nixpkgs/nixpkgs-unstable;
   inputs.flake-utils.url = github:numtide/flake-utils;
   inputs.agda2hs = {
-    url = "github:agda/agda2hs/stable";
+    url = "github:agda/agda2hs/v1.5";
     inputs.nixpkgs.follows = "nixpkgs";
     inputs.flake-utils.follows = "flake-utils";
   };
@@ -16,7 +16,7 @@
         agda2hs-lib = agda2hs.packages.${system}.base-lib;
         agda2hsWithPackages = agda2hs.lib.${system}.withPackages;
         agda2hs-custom = agda2hsWithPackages [agda2hs-lib];
-        scope-lib = pkgs.agdaPackages.mkDerivation
+        scope-lib = agda2hs.lib.${system}.mkDerivation
           { pname = "scope";
             meta = {};
             version = "0.1.0.0";
